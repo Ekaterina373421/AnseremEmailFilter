@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Filter - Anserem</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h2>Фильтрация и подстановка поля Copy</h2>
+
+    <div class="presets">
+        <p><strong>Примеры из ТЗ:</strong></p>
+        <button type="button" class="preset" data-to="q.qweshnikov@batut.com; w.petrov@alfa.com;" data-copy="f.patit@buisness.com">Пример 1</button>
+        <button type="button" class="preset" data-to="t.kogni@acl.com" data-copy="i.ivanov@tbank.ru">Пример 2</button>
+        <button type="button" class="preset" data-to="t.kogni@acl.com; i.ivanov@tbank.ru" data-copy="e.gras@tbank.ru; t.tbankovich@tbank.ru; v.veronickovna@tbank.ru">Пример 3</button>
+        <button type="button" class="preset" data-to="z.xcy@email.com" data-copy="p.rivet@email.com">Пример 4</button>
+    </div>
+
+    <form id="email-form">
+        <label>Поле To: <input id="to-input" type="text"></label>
+        <label>Поле Copy: <input id="copy-input" type="text"></label>
+        <button type="submit">Применить правила</button>
+    </form>
+
+    <div id="result-box" class="result hidden">
+        <strong>Результат Copy:</strong>
+        <div id="result-copy"></div>
+    </div>
+
+    <h3>Активные правила доменов</h3>
+    <ul id="rules-list"></ul>
+
+    <script src="app.js"></script>
+</body>
+</html>

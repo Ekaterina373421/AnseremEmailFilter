@@ -1,0 +1,47 @@
+﻿body {
+    font-family: system-ui, sans-serif;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 15px;
+    color: #222;
+}
+
+.presets {
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 7px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 12px;
+    background: #e3fcef;
+    border-left: 4px solid #006644;
+    font-family: monospace;
+}
+
+.hidden {
+    display: none;
+}
+
+li {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
