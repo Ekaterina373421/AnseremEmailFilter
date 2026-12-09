@@ -12,7 +12,7 @@ public static class EmailAddressHelper
     /// </summary>
     /// <param name="input">Сырая строка из полей To/Copy</param>
     /// <returns>Список адресов.</returns>
-    public static List<string> ParseAdresses(string? input)
+    public static List<string> ParseAddresses(string? input)
     {
         return string.IsNullOrEmpty(input)
             ? []
