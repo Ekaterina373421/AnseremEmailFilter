@@ -28,10 +28,10 @@ public class EmailCopyProcessor : IEmailCopyProcessor
         // Рабочий список адресов поля Copy для модификации
         List<string> workingCopy = [.. copyAddresses];
 
-        var rules = _options.Rules ?? [];
+        List<DomainRule> rules = _options.Rules ?? [];
 
         // Обрабатываем правила для каждого домена отдельно
-        foreach (var rule in rules)
+        foreach (DomainRule rule in rules)
         {
             string? targetDomain = rule.Domain?.Trim();
             if (string.IsNullOrEmpty(targetDomain))
@@ -55,7 +55,7 @@ public class EmailCopyProcessor : IEmailCopyProcessor
             bool hasException = false;
 
             // Ищем первое же совпадение
-            foreach (var incoming in allIncomingAddresses)
+            foreach (string incoming in allIncomingAddresses)
             {
                 if (cleanExceptions.Any(exc => string.Equals(incoming, exc, StringComparison.OrdinalIgnoreCase)))
                 {
@@ -67,7 +67,7 @@ public class EmailCopyProcessor : IEmailCopyProcessor
             if (hasException)
             {
                 // Удаляем совпадения
-                workingCopy.RemoveAll(addr =>
+                _ = workingCopy.RemoveAll(addr =>
                     cleanAdditions.Any(sub => string.Equals(addr, sub, StringComparison.OrdinalIgnoreCase))
                 );
             }
@@ -88,7 +88,7 @@ public class EmailCopyProcessor : IEmailCopyProcessor
         }
 
         // Форматируем итоговое поле Copy в соответствии с бизнес-требованиями
-        var formattedCopy = EmailAddressHelper.FormatAddresses(workingCopy, _options.AddEndSemicolon);
+        string formattedCopy = EmailAddressHelper.FormatAddresses(workingCopy, _options.AddEndSemicolon);
 
         // Возвращаем новый иммутабельный объект сообщения
         return message with { Copy = formattedCopy };

@@ -59,7 +59,7 @@ public class EmailCopyProcessorTests
     public void Process_Example1_WhenDomainMatchesAndNoExceptions_ShouldAddSubstitutionToCopy()
     {
         // Пример 1 из ТЗ
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "q.qweshnikov@batut.com; w.petrov@alfa.com;",
             Copy = "f.patit@buisness.com"
@@ -74,7 +74,7 @@ public class EmailCopyProcessorTests
     public void Process_Example2_WhenExceptionPresent_ShouldNotAddSubstitution()
     {
         // Пример 2 из ТЗ
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "t.kogni@acl.com",
             Copy = "i.ivanov@tbank.ru"
@@ -87,7 +87,7 @@ public class EmailCopyProcessorTests
     public void Process_Example3_WhenExceptionPresent_ShouldRemoveSubstitutionsFromCopy()
     {
         // Пример 3 из ТЗ
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "t.kogni@acl.com; i.ivanov@tbank.ru",
             Copy = "e.gras@tbank.ru; t.tbankovich@tbank.ru; v.veronickovna@tbank.ru"
@@ -100,7 +100,7 @@ public class EmailCopyProcessorTests
     public void Process_Example4_WhenNoMatchingDomains_ShouldLeaveCopyUnchanged()
     {
         // Пример 4 из ТЗ
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "z.xcy@email.com",
             Copy = "p.rivet@email.com"
@@ -114,7 +114,7 @@ public class EmailCopyProcessorTests
     {
         // В письме есть исключение для T-Bank и валидный адрес Alfa
         // Исключение T-Bank НЕ должно блокировать добавление для Alfa
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "i.ivanov@tbank.ru; w.petrov@alfa.com",
             Copy = "custom@other.com"
@@ -127,7 +127,7 @@ public class EmailCopyProcessorTests
     public void Process_WhenVtbDomainWithoutExceptions_ShouldAddSubstitution()
     {
         // Проверка правила для vtb.ru (где нет исключений)
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "client@vtb.ru",
             Copy = ""
@@ -140,7 +140,7 @@ public class EmailCopyProcessorTests
     public void Process_WhenTBankDomainWithoutExceptions_ShouldAddAllSubstitutions()
     {
         // Проверка добавления сразу двух адресов подстановки для T-Bank
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "user@tbank.ru",
             Copy = ""
@@ -153,7 +153,7 @@ public class EmailCopyProcessorTests
     public void Process_WhenSubstitutionAlreadyPresentInToField_ShouldNotDuplicateInCopy()
     {
         // Если адрес подстановки уже есть в To, он не должен добавляться в Copy
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "v.vladislavovich@alfa.com; w.petrov@alfa.com",
             Copy = "manager@test.com"
@@ -166,7 +166,7 @@ public class EmailCopyProcessorTests
     public void Process_WhenSubstitutionAlreadyPresentInCopyField_ShouldNotDuplicateInCopy()
     {
         // Если адрес подстановки уже есть в Copy, дублироваться не должен
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "w.petrov@alfa.com",
             Copy = "v.vladislavovich@alfa.com"
@@ -179,7 +179,7 @@ public class EmailCopyProcessorTests
     public void Process_ShouldBeCaseInsensitive()
     {
         // Проверка нечувствительности к верхнему регистру
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "W.PETROV@ALFA.COM",
             Copy = "OTHER@DOMAIN.COM"
@@ -192,7 +192,7 @@ public class EmailCopyProcessorTests
     public void Process_WhenMessyInputWithSpacesAndSemicolons_ShouldCleanAndFormatProperly()
     {
         // Проверка устойчивости к лишним пробелам и точкам с запятой
-        var email = new EmailMessage
+        EmailMessage email = new()
         {
             To = "  w.petrov@alfa.com ; ;  ",
             Copy = "  first@test.com ;  second@test.com ; "
@@ -205,13 +205,13 @@ public class EmailCopyProcessorTests
     public void Process_WhenAppendTrailingSemicolonIsTrue_ShouldAddTrailingSemicolon()
     {
         // Проверка флага добавления завершающей ';'
-        var options = new EmailRulesOptions
+        EmailRulesOptions options = new()
         {
             AddEndSemicolon = true,
             Rules = _defaultOptions.Rules
         };
-        var processor = new EmailCopyProcessor(options);
-        var email = new EmailMessage
+        EmailCopyProcessor processor = new(options);
+        EmailMessage email = new()
         {
             To = "w.petrov@alfa.com",
             Copy = "user@test.com"
@@ -225,7 +225,7 @@ public class EmailCopyProcessorTests
     {
         // Проверка иммутабельности
         const string originalCopy = "original@copy.com";
-        var originalEmail = new EmailMessage
+        EmailMessage originalEmail = new()
         {
             To = "w.petrov@alfa.com",
             Copy = originalCopy
